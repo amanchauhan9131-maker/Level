@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Willow — Live</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Design reference: https://gitreverse.com/designs/sportlink18-pages-dev -->
+</head>
+<body>
+  <div class="channel-root" aria-label="Willow live channel">
+    <main class="player-pane">
+      <div class="video-wrap" id="videoWrap">
+        <video id="video" class="video-element" preload="metadata" playsinline>
+          <!-- Example source; replace with streaming URL or HLS as needed -->
+          <source data-quality="1080p HD" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+
+        <div class="controls overlay" id="controls">
+          <div class="progress-row" id="progressRow" aria-hidden="false">
+            <div class="progress-bar" id="progressBar" role="progressbar" aria-label="Video progress" tabindex="0">
+              <div class="buffered" id="bufferedBar"></div>
+              <div class="played" id="playedBar"></div>
+            </div>
+            <div class="time" id="time">0:00 / 0:00</div>
+          </div>
+
+          <div class="control-row">
+            <div class="left-controls">
+              <button class="btn icon small" id="playBtn" title="Play/Pause" aria-label="Play">
+                <!-- play icon -->
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+
+              <button class="btn icon small" id="rewindBtn" title="Rewind 10s" aria-label="Rewind 10 seconds">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M11 18V6l-8.5 6L11 18zm1-12v12l8.5-6L12 6z"/></svg>
+                <span class="sr">-10</span>
+              </button>
+
+              <button class="btn icon small" id="forwardBtn" title="Forward 10s" aria-label="Forward 10 seconds">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M4 6v12l8.5-6L4 6zm9 0v12l8.5-6L13 6z"/></svg>
+                <span class="sr">+10</span>
+              </button>
+
+              <button class="btn icon small" id="muteBtn" title="Mute" aria-label="Mute">
+                <svg viewBox="0 0 24 24" width="14" height="14" id="muteIcon" fill="currentColor"><path d="M5 9v6h4l5 5V4L9 9H5z"/></svg>
+              </button>
+            </div>
+
+            <div class="right-controls">
+              <div class="quality-wrap">
+                <button class="btn icon small" id="settingsBtn" title="Settings" aria-haspopup="true" aria-expanded="false" aria-controls="qualityMenu">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm8.94 4c0-.63-.05-1.25-.13-1.86l2.11-1.65-2-3.46-2.5 1a8.15 8.15 0 00-1.6-.93l-.38-2.65h-4l-.38 2.65a8.15 8.15 0 00-1.6.93l-2.5-1-2 3.46 2.11 1.65c-.08.61-.13 1.23-.13 1.86s.05 1.25.13 1.86L2.57 16.5l2 3.46 2.5-1c.49.39 1.03.7 1.6.93l.38 2.65h4l.38-2.65c.57-.23 1.11-.54 1.6-.93l2.5 1 2-3.46-2.11-1.65c.08-.61.13-1.23.13-1.86z"/></svg>
+                </button>
+                <div class="quality-menu" id="qualityMenu" role="menu" aria-hidden="true">
+                  <button class="quality-option" data-src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4">1080p HD</button>
+                  <button class="quality-option" data-src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4">720p HD</button>
+                  <button class="quality-option" data-src="">404p</button>
+                  <button class="quality-option" data-src="">288p</button>
+                  <button class="quality-option" data-src="">216p</button>
+                </div>
+              </div>
+
+              <button class="btn icon small" id="fullscreenBtn" title="Fullscreen" aria-label="Fullscreen">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm0-4h2V7h3V5H7v5zm10 9h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="meta-row">
+        <div class="title">Willow — Live Cricket</div>
+        <div class="status">Live • Willow</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/player.js"></script>
+</body>
+</html>
